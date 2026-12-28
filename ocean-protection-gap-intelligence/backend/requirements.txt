@@ -1,0 +1,20 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+geopandas==0.14.0
+# shapely is pinned to what the live image installed in every build checked on 2 Dec (2.2.0, GEOS 3.14).
+# Geometry simplification differs between releases, so the legacy /regions baseline depends on it
+# (backend/tests/test_regions_baseline.py). Change it on purpose and re-record that baseline.
+shapely==2.2.0
+pyarrow==17.0.0
+pyproj
+pandas==2.1.3
+numpy==1.26.2
+pyogrio
+pydantic==2.5.0
+python-dotenv==1.0.0
+python-multipart==0.0.9
+boto3==1.44.11
+# multi-agent system (backend/agents): country names, KBA trigger-species workbook.
+# The agents' Bedrock calls use the AWS SDK that comes with boto3 above.
+pycountry==24.6.1
+openpyxl==3.1.5

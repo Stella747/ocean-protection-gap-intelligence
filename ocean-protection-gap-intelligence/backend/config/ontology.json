@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "notes": "The project's vocabulary, defined once (spec knowledge-and-agent, Requirement 2). It feeds the Tool schemas, the chat word lists and the knowledge base. Every concept has an id, a label, a definition, synonyms and a source. Synonyms are matched after normalisation (lower case, accents removed, punctuation turned into spaces). A synonym may belong to one concept only, unless that concept lists it under ambiguous_synonyms. Definitions say only what the named source says. Check with scripts/check_ontology.py.",
+  "references": {
+    "territories": "data/processed/eez.parquet (ISO_TER1 -> ISO_SOV1); referenced, not copied"
+  },
+  "concepts": {
+    "region_type": [
+      {
+        "id": "protected_area",
+        "label": "Protected area",
+        "definition": "A region type for places that already have protection: WDPA protected areas and OECMs, and MPAtlas zones.",
+        "synonyms": [],
+        "source": {"decision": "docs/contracts.md section 2 (Region types)"}
+      },
+      {
+        "id": "important_area",
+        "label": "Important area",
+        "definition": "A region type for areas that matter for biodiversity, whether or not they are protected: EBSA, IMMA and KBA have data now; ISRA is planned for week 5 (28 November 2026) and has no data yet.",
+        "synonyms": [],
+        "source": {"decision": "docs/contracts.md section 2 (Region types)"}
+      },
+      {
+        "id": "pressure",
+        "label": "Pressure",
+        "definition": "A region type for human pressure on the ocean, meant to come from Global Fishing Watch (GFW). Not available until GFW data is loaded (due 5 December 2026).",
+        "synonyms": [],
+        "source": {"decision": "docs/contracts.md section 2 (Region types) and decision 3"}
+      }
+    ],
+    "category": [
+      {
+        "id": "already_protected",
+        "label": "Already protected",
+        "definition": "The requirement category for places that already have protection. It corresponds to the region type protected_area.",
+        "glossary": "The filter for places that already have protection: WDPA protected areas and OECMs, and MPAtlas zones.",
+        "synonyms": ["already protected", "protected areas", "protected area", "protected category"],
+        "region_types": ["protected_area"],
+        "source": {"decision": "docs/contracts.md section 8, open decision 2 (category names)"}
+      },
+      {
+        "id": "should_be_protected",
+        "label": "Should be protected",
+        "definition": "The requirement category for important areas. It corresponds to the region type important_area. Whether an area is protected says nothing about whether it should be: findings are indicative.",
+        "glossary": "The filter for important areas: EBSA, IMMA and KBA have data now; ISRA has none yet (planned for 28 November 2026). The name is the challenge's wording; whether an area is protected says nothing about whether it should be, and findings are indicative.",
+        "synonyms": ["should be protected", "important areas", "important area", "important category"],
+        "region_types": ["important_area"],
+        "source": {"decision": "docs/contracts.md section 8, open decision 2 (category names)"}
+      },
+      {
+        "id": "pressure",
+        "label": "Pressure",
+        "definition": "The requirement category for pressured areas. It corresponds to the region type pressure and is not available until Global Fishing Watch data is loaded.",
+        "glossary": "The filter for areas under human pressure. Not available until Global Fishing Watch data is loaded (due 5 December 2026).",
+        "synonyms": ["pressure", "pressured", "pressured areas", "pressure areas"],
+        "region_types": ["pressure"],
+        "source": {"decision": "docs/contracts.md section 8, open decision 2 (category names)"}
+      }
+    ],
+    "dataset": [
+      {
+        "id": "WDPA",
+        "label": "WDPA",
+        "definition": "The World Database on Protected Areas together with the database on other effective area-based conservation measures (WD-OECM), a joint product of UNEP and IUCN managed by UNEP-WCMC. The marine release of November 2026 is used. OECM sites are in the same layer.",
+        "synonyms": ["wdpa", "mpa", "mpas", "marine protected area", "marine protected areas", "oecm", "oecms"],
+        "region_type": "protected_area",
+        "release_week": 1,
+        "source": {"doc": "WDPA and OECM Metadata 1.6", "section": "Appendix 5 (Description)"}
+      },
+      {
+        "id": "EBSA",
+        "label": "EBSA",
+        "definition": "Ecologically or Biologically Significant Marine Areas, an important-area dataset released in week 2 (7 November 2026).",
+        "synonyms": ["ebsa", "ebsas", "ecologically or biologically significant areas", "ecologically and biologically significant areas"],
+        "region_type": "important_area",
+        "release_week": 2,
+        "source": {"decision": "docs/contracts.md section 2 (Release schedule)"}
+      },
+      {
+        "id": "IMMA",
+        "label": "IMMA",
+        "definition": "IUCN Important Marine Mammal Areas (IUCN-IMMA), an important-area dataset released in week 3 (14 November 2026). Licensed for non-commercial use; it must be cited.",
+        "synonyms": ["imma", "immas", "mammal", "mammals", "marine mammals", "marine mammal areas"],
+        "region_type": "important_area",
+        "release_week": 3,
+        "source": {"doc": "IUCN-IMMA Terms and Conditions of Use", "decision": "docs/contracts.md decision 15"}
+      },
+      {
+        "id": "KBA",
+        "label": "KBA",
+        "definition": "Key Biodiversity Areas, an important-area dataset released in week 4 (21 November 2026), from BirdLife International and partners (March 2026 release). KBAs cover land, freshwater and sea; the statistics and gaps count only KBAs with some area at sea.",
+        "synonyms": ["kba", "kbas", "key biodiversity area", "key biodiversity areas"],
+        "region_type": "important_area",
+        "release_week": 4,
+        "source": {"decision": "docs/contracts.md section 2 (Release schedule)"}
+      },
+      {
+        "id": "ISRA",
+        "label": "ISRA",
+        "definition": "Important Shark and Ray Areas, an important-area dataset due in week 5 (28 November 2026).",
+        "synonyms": ["isra", "isras", "shark", "sharks", "rays", "sharks and rays"],
+        "region_type": "important_area",
+        "release_week": 5,
+        "source": {"decision": "docs/contracts.md section 2 (Release schedule)"}
+      },
+      {
+        "id": "GFW",
+        "label": "GFW",
+        "definition": "Global Fishing Watch, the pressure layer, due in week 6 (5 December 2026) with a download link supplied at release.",
+        "synonyms": ["gfw", "global fishing watch", "fishing"],
+        "region_type": "pressure",
+        "release_week": 6,
+        "source": {"decision": "docs/contracts.md section 2 (Release schedule)"}
+      },
+      {
+        "id": "MPATLAS",
+        "label": "MPAtlas",
+        "definition": "MPAtlas, from the Marine Conservation Institute: marine protected area zones assessed against the MPA Guide framework. It is a subset of the marine protected areas reported to the WDPA, and it may include proposed sites not yet in the WDPA. It is not part of the portal release schedule.",
+        "synonyms": ["mpatlas", "mpa atlas", "atlas"],
+        "region_type": "protected_area",
+        "release_week": null,
+        "source": {"doc": "MPAtlas READ ME", "section": "Database Limitations"}
+      }
+    ],
+    "metric": [
+      {
+        "id": "pct_protected",
+        "label": "Share of the EEZ that is protected",
+        "definition": "The percentage of a country's exclusive economic zone covered by protected areas: WDPA polygons that are not Proposed, plus MPAtlas designated zones, with overlaps counted once. WDPA point sites are left out.",
+        "synonyms": ["protected", "protection"],
+        "unit": "percent",
+        "scope": "country",
+        "definition_ref": "metrics.json#protected",
+        "imma_derived": false,
+        "source": {"decision": "docs/contracts.md section 3b; backend/config/metrics.json (protected)"}
+      },
+      {
+        "id": "pct_highly_protected",
+        "label": "Share of the EEZ that is highly protected",
+        "definition": "The percentage of a country's exclusive economic zone covered by MPAtlas zones at the protection levels listed in metrics.json as highly protected (full and high, decided by the team on 24 Nov 2026). Zones graded unknown are not counted. A country with no MPAtlas zones shows 0%, which means it is not graded by MPAtlas, not that it has no strict protection.",
+        "glossary": "The percentage of a country's exclusive economic zone covered by MPAtlas zones graded 'full' or 'high' protection. Zones graded 'unknown' are not counted. MPAtlas grades zones in 78 countries, so a country with no MPAtlas zones shows 0%: that means it is not graded, not that it has no strict protection.",
+        "synonyms": ["highly", "fully", "strictly"],
+        "unit": "percent",
+        "scope": "country",
+        "definition_ref": "metrics.json#highly_protected",
+        "imma_derived": false,
+        "source": {"decision": "docs/contracts.md decision 3; backend/config/metrics.json (highly_protected)"}
+      },
+      {
+        "id": "pct_important_protected",
+        "label": "Share of important areas that is protected",
+        "definition": "The percentage of the important areas (EBSA, IMMA and KBA; ISRA has no data yet) touching a country's exclusive economic zone that lies inside protected areas. It is missing for countries with no important-area data. Because IMMA is one of the datasets, it is derived from IMMA data.",
+        "synonyms": ["important"],
+        "unit": "percent",
+        "scope": "country",
+        "definition_ref": "metrics.json#important",
+        "imma_derived": true,
+        "source": {"decision": "docs/contracts.md section 3b; backend/config/metrics.json (important)"}
+      },
+      {
+        "id": "pct_important_unprotected",
+        "label": "Share of important areas that is not protected",
+        "definition": "100 minus pct_important_protected: the percentage of the important areas touching a country's exclusive economic zone that no protected area covers. It is missing where pct_important_protected is missing. Indicative only.",
+        "glossary": "The percentage of the important areas touching a country's exclusive economic zone that no protected area covers (100 minus the share that is protected). Missing for countries with no important-area data. Indicative only.",
+        "synonyms": [],
+        "unit": "percent",
+        "scope": "country",
+        "definition_ref": "metrics.json#important",
+        "imma_derived": true,
+        "source": {"decision": "derived in backend/services/query_engine/stats_tools.py from pct_important_protected"}
+      },
+      {
+        "id": "unprotected_important_km2",
+        "label": "Unprotected important area (km2)",
+        "definition": "important_km2 minus important_protected_km2 in the country statistics: the important area, in square kilometres, that no protected area covers.",
+        "glossary": "The part of the important areas touching a country's exclusive economic zone that no protected area covers, in square kilometres.",
+        "synonyms": [],
+        "unit": "km2",
+        "scope": "country",
+        "definition_ref": "metrics.json#important",
+        "imma_derived": true,
+        "source": {"decision": "docs/contracts.md section 3b and the /gaps notes"}
+      },
+      {
+        "id": "protected_km2",
+        "label": "Protected area (km2)",
+        "definition": "The area of a country's exclusive economic zone covered by protected areas, in square kilometres.",
+        "synonyms": [],
+        "unit": "km2",
+        "scope": "country",
+        "definition_ref": "metrics.json#protected",
+        "imma_derived": false,
+        "source": {"decision": "docs/contracts.md section 3b"}
+      },
+      {
+        "id": "eez_km2",
+        "label": "Exclusive economic zone (km2)",
+        "definition": "The area of a country's exclusive economic zone, in square kilometres, from the Marine Regions EEZ and IHO sea areas data (version 5).",
+        "synonyms": [],
+        "unit": "km2",
+        "scope": "country",
+        "definition_ref": "metrics.json#protected",
+        "imma_derived": false,
+        "source": {"decision": "docs/contracts.md section 3b and decision 7"}
+      },
+      {
+        "id": "pressure_level",
+        "label": "Pressure level",
+        "definition": "Fishing pressure per country: low, medium or high by thirds of Global Fishing Watch AIS apparent fishing hours per 1,000 km2 of the country's EEZ in 2024. Indicative only: AIS under-represents small-scale fisheries.",
+        "synonyms": [],
+        "unit": "level",
+        "scope": "country",
+        "definition_ref": "metrics.json#pressure",
+        "imma_derived": false,
+        "source": {"decision": "docs/contracts.md decision 3; backend/config/metrics.json (pressure)"}
+      },
+      {
+        "id": "pct_unprotected",
+        "label": "Share of a gap that is unprotected",
+        "definition": "For one important area, the percentage of its area that no protected area covers. Indicative only.",
+        "synonyms": ["unprotected"],
+        "unit": "percent",
+        "scope": "gap",
+        "definition_ref": "metrics.json#important",
+        "imma_derived": true,
+        "source": {"decision": "docs/contracts.md section 3 (GET /gaps)"}
+      },
+      {
+        "id": "gap_km2",
+        "label": "Unprotected area of a gap (km2)",
+        "definition": "For one important area, the part that no protected area covers, in square kilometres.",
+        "synonyms": [],
+        "unit": "km2",
+        "scope": "gap",
+        "definition_ref": "metrics.json#important",
+        "imma_derived": true,
+        "source": {"decision": "docs/contracts.md section 3 (GET /gaps)"}
+      },
+      {
+        "id": "area_km2",
+        "label": "Area (km2)",
+        "definition": "The area of a region, in square kilometres.",
+        "synonyms": [],
+        "unit": "km2",
+        "scope": "gap",
+        "definition_ref": "metrics.json#important",
+        "imma_derived": true,
+        "source": {"decision": "docs/contracts.md section 2 (Region properties)"}
+      }
+    ],
+    "protection_level": [
+      {
+        "id": "full",
+        "label": "Full",
+        "definition": "MPAtlas MPA Guide protection level 'full'. Only given to implemented or actively managed zones. Counts as highly protected in this project.",
+        "synonyms": ["full protection level"],
+        "counts_as_highly_protected": true,
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "MPA Guide Protection Level (protection_mpaguide_level)"}
+      },
+      {
+        "id": "high",
+        "label": "High",
+        "definition": "MPAtlas MPA Guide protection level 'high'. Only given to implemented or actively managed zones. Counts as highly protected in this project.",
+        "synonyms": ["high protection level"],
+        "counts_as_highly_protected": true,
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "MPA Guide Protection Level (protection_mpaguide_level)"}
+      },
+      {
+        "id": "light",
+        "label": "Light",
+        "definition": "MPAtlas MPA Guide protection level 'light'. Does not count as highly protected in this project.",
+        "synonyms": ["light protection level"],
+        "counts_as_highly_protected": false,
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "MPA Guide Protection Level (protection_mpaguide_level)"}
+      },
+      {
+        "id": "minimal",
+        "label": "Minimal",
+        "definition": "MPAtlas MPA Guide protection level 'minimal'. Does not count as highly protected in this project.",
+        "synonyms": ["minimal protection level"],
+        "counts_as_highly_protected": false,
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "MPA Guide Protection Level (protection_mpaguide_level)"}
+      },
+      {
+        "id": "incompatible",
+        "label": "Incompatible",
+        "definition": "MPAtlas MPA Guide protection level 'incompatible'. Does not count as highly protected in this project.",
+        "synonyms": ["incompatible protection level"],
+        "counts_as_highly_protected": false,
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "MPA Guide Protection Level (protection_mpaguide_level)"}
+      },
+      {
+        "id": "unknown",
+        "label": "Unknown",
+        "definition": "MPAtlas level 'unknown'. Proposed or not yet implemented zones are reported as unknown because the level is only decided once a zone is implemented. Does not count as highly protected.",
+        "synonyms": ["unknown protection level"],
+        "counts_as_highly_protected": false,
+        "source": {"doc": "MPAtlas READ ME", "section": "Level of Protection calculations"}
+      }
+    ],
+    "establishment_stage": [
+      {
+        "id": "proposed_committed",
+        "label": "Proposed/Committed",
+        "definition": "MPAtlas establishment stage for sites that are proposed or committed. Based on the MPA Guide.",
+        "synonyms": [],
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "Establishment Stage (establishment_stage)"}
+      },
+      {
+        "id": "designated",
+        "label": "Designated",
+        "definition": "MPAtlas establishment stage 'designated'. Based on the MPA Guide.",
+        "synonyms": [],
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "Establishment Stage (establishment_stage)"}
+      },
+      {
+        "id": "implemented",
+        "label": "Implemented",
+        "definition": "MPAtlas establishment stage 'implemented'. Level of protection is only given from this stage on. Based on the MPA Guide.",
+        "synonyms": [],
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "Establishment Stage (establishment_stage)"}
+      },
+      {
+        "id": "actively_managed",
+        "label": "Actively managed",
+        "definition": "MPAtlas establishment stage 'actively managed'. Level of protection is only given from the implemented stage on. Based on the MPA Guide.",
+        "synonyms": [],
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "Establishment Stage (establishment_stage)"}
+      },
+      {
+        "id": "unknown",
+        "label": "Unknown",
+        "definition": "MPAtlas establishment stage 'unknown'.",
+        "synonyms": [],
+        "source": {"doc": "MPAtlas Metadata 2026.xlsx (data dictionary)", "section": "Establishment Stage (establishment_stage)"}
+      }
+    ],
+    "iucn_category": [
+      {
+        "id": "Ia",
+        "label": "Ia. Strict Nature Reserve",
+        "definition": "IUCN protected area management category Ia, Strict Nature Reserve. It describes a site's primary management objective, as reported by the data provider. Categories are not a ranking, and a category cannot be inferred from a designation. The full description is in Dudley (2008).",
+        "synonyms": ["category ia", "iucn category ia", "strict nature reserve"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "1.3 Table 1.1; 5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "Ib",
+        "label": "Ib. Wilderness Area",
+        "definition": "IUCN protected area management category Ib, Wilderness Area. It describes a site's primary management objective, as reported by the data provider. Categories are not a ranking. The full description is in Dudley (2008).",
+        "synonyms": ["category ib", "iucn category ib", "wilderness area"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "1.3 Table 1.1; 5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "II",
+        "label": "II. National Park",
+        "definition": "IUCN protected area management category II, National Park. It describes a site's primary management objective. It is not the same as the designation 'National Park' (see the DESIG fields). Categories are not a ranking. The full description is in Dudley (2008).",
+        "synonyms": ["category ii", "iucn category ii"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "1.3 Table 1.1; 5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "III",
+        "label": "III. Natural Monument",
+        "definition": "IUCN protected area management category III, Natural Monument. It describes a site's primary management objective, as reported by the data provider. Categories are not a ranking. The full description is in Dudley (2008).",
+        "synonyms": ["category iii", "iucn category iii", "natural monument"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "1.3 Table 1.1; 5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "IV",
+        "label": "IV. Habitat/Species Management",
+        "definition": "IUCN protected area management category IV, Habitat/Species Management. It describes a site's primary management objective, as reported by the data provider. Categories are not a ranking. The full description is in Dudley (2008).",
+        "synonyms": ["category iv", "iucn category iv", "habitat species management"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "1.3 Table 1.1; 5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "V",
+        "label": "V. Protected Landscape/Seascape",
+        "definition": "IUCN protected area management category V, Protected Landscape/Seascape. It describes a site's primary management objective, as reported by the data provider. Categories are not a ranking. The full description is in Dudley (2008).",
+        "synonyms": ["category v", "iucn category v", "protected landscape seascape"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "1.3 Table 1.1; 5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "VI",
+        "label": "VI. Managed Resource Protected Area",
+        "definition": "IUCN protected area management category VI, Managed Resource Protected Area. It describes a site's primary management objective, as reported by the data provider. Categories are not a ranking. The full description is in Dudley (2008).",
+        "synonyms": ["category vi", "iucn category vi", "managed resource protected area"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "1.3 Table 1.1; 5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "Not Reported",
+        "label": "Not Reported",
+        "definition": "The IUCN management category is unknown, or the data provider gave no related information. About a third of sites have no reported category; this does not say whether a site is well managed or important.",
+        "synonyms": ["category not reported"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "5.5 (IUCN management category); Appendix 1 item 9"}
+      },
+      {
+        "id": "Not Assigned",
+        "label": "Not Assigned",
+        "definition": "The data provider has chosen not to use the IUCN protected area management categories.",
+        "synonyms": ["category not assigned"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "Appendix 1 item 9"}
+      },
+      {
+        "id": "Not Applicable",
+        "label": "Not Applicable",
+        "definition": "The IUCN management categories are considered not applicable to the designation type. In the WDPA this applies only to World Heritage Sites and UNESCO MAB Reserves. In the OECM database it is the only accepted value.",
+        "synonyms": ["category not applicable"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "Appendix 1 item 9"}
+      }
+    ],
+    "wdpa_status": [
+      {
+        "id": "Proposed",
+        "label": "Proposed",
+        "definition": "The protected area or OECM is in the process of being legally or formally designated. A proposed site may already work as a protected area. Proposed sites are not counted as protected in this project.",
+        "synonyms": ["proposed status"],
+        "excluded_from_protected": true,
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "Appendix 1 item 18 (Status); 5.5 (Status)"}
+      },
+      {
+        "id": "Inscribed",
+        "label": "Inscribed",
+        "definition": "Only applicable to protected areas designated under the World Heritage Convention.",
+        "synonyms": ["inscribed status"],
+        "excluded_from_protected": false,
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "Appendix 1 item 18 (Status)"}
+      },
+      {
+        "id": "Adopted",
+        "label": "Adopted",
+        "definition": "Only applicable to protected areas designated as Specially Protected Area of Marine Importance under the Barcelona Convention.",
+        "synonyms": ["adopted status"],
+        "excluded_from_protected": false,
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "Appendix 1 item 18 (Status)"}
+      },
+      {
+        "id": "Designated",
+        "label": "Designated",
+        "definition": "The protected area or OECM is recognised or dedicated through legal or formal means. It implies a specific binding commitment to conservation in the long term.",
+        "synonyms": ["designated status"],
+        "excluded_from_protected": false,
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "Appendix 1 item 18 (Status)"}
+      },
+      {
+        "id": "Established",
+        "label": "Established",
+        "definition": "The protected area or OECM is recognised or dedicated through other effective means, for example customary law. It implies a commitment to conservation outcomes in the long term, but not necessarily with legal or formal recognition. The manual advises against excluding Established sites when the aim is sites that meet the protected area or OECM definition regardless of legal status.",
+        "synonyms": ["established status"],
+        "excluded_from_protected": false,
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "Appendix 1 item 18 (Status); 5.5 (Status)"}
+      }
+    ],
+    "site_type": [
+      {
+        "id": "PA",
+        "label": "Protected area",
+        "definition": "A site in the WDPA that meets the IUCN and CBD protected area definitions. Conservation is the primary or joint-primary objective.",
+        "synonyms": ["pa"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "2.3 (difference between a protected area and an OECM); Table 3.1 (PA_DEF)"}
+      },
+      {
+        "id": "OECM",
+        "label": "Other effective area-based conservation measure",
+        "definition": "A geographically defined area other than a protected area, governed and managed in ways that achieve positive and sustained long-term outcomes for the in situ conservation of biodiversity (the CBD definition). It may be managed for any purpose; conservation can be a secondary objective. In this project OECM sites are in the WDPA dataset, so the word 'oecm' is a synonym of the WDPA dataset.",
+        "glossary": "A geographically defined area other than a protected area, governed and managed in ways that achieve positive and sustained long-term outcomes for the in situ conservation of biodiversity (the CBD definition). It may be managed for any purpose; conservation can be a secondary objective. On this map OECM sites are part of the WDPA layer.",
+        "synonyms": ["other effective area-based conservation measure", "other effective area based conservation measures"],
+        "source": {"doc": "WDPA and OECM User Manual 1.6", "section": "2.2 and 2.3"}
+      }
+    ]
+  }
+}

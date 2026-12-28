@@ -1,0 +1,60 @@
+[
+    {
+        "name":  "echo",
+        "description":  "Echo back the given text",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "text":  {
+                                                            "type":  "string"
+                                                        }
+                                           },
+                            "required":  [
+                                             "text"
+                                         ]
+                        }
+    },
+    {
+        "name":  "utc_now",
+        "description":  "Current UTC time",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+
+                                           }
+                        }
+    },
+    {
+        "name":  "requirements_for_milestone",
+        "description":  "Return cumulative challenge requirements expected by a specific milestone date.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "date":  {
+                                                            "type":  "string",
+                                                            "enum":  [
+                                                                         "2026-11-04",
+                                                                         "2026-11-07",
+                                                                         "2026-11-14",
+                                                                         "2026-11-21",
+                                                                         "2026-11-28",
+                                                                         "2026-12-05"
+                                                                     ]
+                                                        }
+                                           },
+                            "required":  [
+                                             "date"
+                                         ]
+                        }
+    },
+    {
+        "name":  "current_requirements",
+        "description":  "Return cumulative challenge requirements expected by the current challenge milestone.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+
+                                           }
+                        }
+    }
+]

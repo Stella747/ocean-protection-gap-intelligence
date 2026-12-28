@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#031f2d"/><stop offset="1" stop-color="#087d78"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07394a"/><stop offset="1" stop-color="#075d68"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-opacity=".25"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#72ead4"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".11" fill="#fff"><circle cx="70" cy="140" r="3"/><circle cx="1430" cy="100" r="3"/><circle cx="1510" cy="720" r="3"/><circle cx="200" cy="790" r="3"/><circle cx="990" cy="90" r="2"/></g>
+  <text x="80" y="82" fill="#72ead4" font-family="Segoe UI,Arial" font-size="22" font-weight="700" letter-spacing="5">APPLICATION ARCHITECTURE</text>
+  <text x="80" y="135" fill="#fff" font-family="Segoe UI,Arial" font-size="48" font-weight="750">Evidence flows from source data to grounded decisions</text>
+  <g font-family="Segoe UI,Arial" filter="url(#shadow)">
+    <rect x="70" y="230" width="260" height="480" rx="18" fill="url(#card)" stroke="#72ead4" stroke-opacity=".45"/>
+    <text x="100" y="278" fill="#72ead4" font-size="18" font-weight="700" letter-spacing="2">DATA SOURCES</text>
+    <g fill="#fff" font-size="25" font-weight="600"><text x="100" y="335">WDPA / OECM</text><text x="100" y="385">EBSA</text><text x="100" y="435">IMMA</text><text x="100" y="485">KBA / ISRA</text><text x="100" y="535">MPAtlas</text><text x="100" y="585">Fishing pressure</text><text x="100" y="635">EEZ boundaries</text></g>
+    <rect x="410" y="230" width="285" height="480" rx="18" fill="url(#card)" stroke="#72ead4" stroke-opacity=".45"/>
+    <text x="440" y="278" fill="#72ead4" font-size="18" font-weight="700" letter-spacing="2">OFFLINE PIPELINE</text>
+    <g fill="#fff" font-size="24" font-weight="600"><text x="440" y="340">Dataset loaders</text><text x="440" y="400">Common schema</text><text x="440" y="460">Geometry checks</text><text x="440" y="520">Gap computation</text><text x="440" y="580">Country statistics</text><text x="440" y="640">Manifest + quality</text></g>
+    <rect x="775" y="230" width="330" height="480" rx="18" fill="url(#card)" stroke="#f5c84b" stroke-opacity=".65"/>
+    <text x="805" y="278" fill="#f5c84b" font-size="18" font-weight="700" letter-spacing="2">RUNTIME SERVICES</text>
+    <g fill="#fff" font-size="24" font-weight="600"><text x="805" y="340">FastAPI endpoints</text><text x="805" y="400">Query Engine tools</text><text x="805" y="460">Rules + Bedrock</text><text x="805" y="520">Grounding checks</text><text x="805" y="580">Reports + uploads</text><text x="805" y="640">Spatial index + cache</text></g>
+    <rect x="1185" y="230" width="345" height="480" rx="18" fill="url(#card)" stroke="#ff725f" stroke-opacity=".7"/>
+    <text x="1215" y="278" fill="#ff8b7b" font-size="18" font-weight="700" letter-spacing="2">USER EXPERIENCE</text>
+    <g fill="#fff" font-size="24" font-weight="600"><text x="1215" y="340">Interactive map</text><text x="1215" y="400">Country evidence</text><text x="1215" y="460">Protection gaps</text><text x="1215" y="520">Ocean Intelligence</text><text x="1215" y="580">Explore + analyse</text><text x="1215" y="640">Evidence + caveats</text></g>
+  </g>
+  <g stroke="#72ead4" stroke-width="5" fill="none" marker-end="url(#arrow)"><path d="M340 470H395"/><path d="M705 470H760"/><path d="M1115 470H1170"/></g>
+  <rect x="295" y="770" width="1010" height="70" rx="35" fill="#021923" opacity=".76" stroke="#72ead4" stroke-opacity=".4"/>
+  <text x="800" y="814" text-anchor="middle" fill="#d8fff7" font-family="Segoe UI,Arial" font-size="24" font-weight="600">S3 processed data  →  CodeBuild  →  Docker  →  ECR  →  ECS  →  Load balancer</text>
+</svg>

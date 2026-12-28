@@ -1,0 +1,34 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.local
+*.log
+
+# Synthetic runtime and generated output
+.portfolio-runtime/
+data/raw/
+data/processed/
+frontend/data/*.geojson
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Media and archives
+*.zip
+*.7z
+*.tar
+*.mp4

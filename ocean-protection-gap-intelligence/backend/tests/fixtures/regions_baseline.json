@@ -1,0 +1,104 @@
+{
+  "w3_limit300": {
+    "params": {
+      "week": 3,
+      "limit": 300
+    },
+    "digest": "73d3a3471bc030fd5e4c6a803899252a020893f0ea33987601f122acd9d7c7f0",
+    "props_digest": "4f29e40dac36cf37708362d7ef6fa6c97cb7620366978848f882e4b35d8116d7",
+    "matched": 18653,
+    "returned": 300
+  },
+  "w3_wdpa_limit300": {
+    "params": {
+      "week": 3,
+      "limit": 300,
+      "datasets": "WDPA"
+    },
+    "digest": "07aa3d41de90615ea64bf8f0f49396825fe1d1f66ae42b32a8d850ec4138c88f",
+    "props_digest": "1775451ced14c7f7b6454b0ec76f0527f61e5ffe246a2f1724cba6d7fb3c9317",
+    "matched": 17994,
+    "returned": 300
+  },
+  "w3_wdpa_ebsa_limit1000": {
+    "params": {
+      "week": 3,
+      "limit": 1000,
+      "datasets": "WDPA,EBSA"
+    },
+    "digest": "a01d6568d02e6f8d71583a20e010b7ebcb901bd764ef8c31418dfddf3ee6fd75",
+    "props_digest": "ec5afa64704ee307dd192bbcb7d5381e83abb5e748bdd186d2cb3b100593376c",
+    "matched": 18330,
+    "returned": 1000
+  },
+  "w3_fra_limit300": {
+    "params": {
+      "week": 3,
+      "limit": 300,
+      "iso3": "FRA"
+    },
+    "digest": "31d0ee0f14d99c0d1d791862cd2b6b9be2d9a071b299c2dea322464de0532332",
+    "props_digest": "818d173d2b1934a718725f0ead2424030dd7896fd36a3b8c70bdaceac30c889f",
+    "matched": 786,
+    "returned": 300
+  },
+  "w3_important_limit300": {
+    "params": {
+      "week": 3,
+      "limit": 300,
+      "category": "important_area"
+    },
+    "digest": "fc97c13b176fe68e8013d557fae84a384ee8b2b6a52b43706396fb58fbee500a",
+    "props_digest": "735ed1da23b08e00f94e03f7a16949922e2f0227af3e44957d9b05d127688082",
+    "matched": 659,
+    "returned": 300
+  },
+  "w3_reef_limit50": {
+    "params": {
+      "week": 3,
+      "limit": 50,
+      "q": "reef"
+    },
+    "digest": "e01a8eef9c3ed5aa32288bdc3b410646bbf22bac90aff4c8d6da4baba68dd6d2",
+    "props_digest": "f35a7b528db2ee7ee7a8972baf2b35319685902b65b2aa38d04211a6d2d63d06",
+    "matched": 181,
+    "returned": 50
+  },
+  "w1_limit300": {
+    "params": {
+      "week": 1,
+      "limit": 300
+    },
+    "digest": "07aa3d41de90615ea64bf8f0f49396825fe1d1f66ae42b32a8d850ec4138c88f",
+    "props_digest": "1775451ced14c7f7b6454b0ec76f0527f61e5ffe246a2f1724cba6d7fb3c9317",
+    "matched": 17994,
+    "returned": 300
+  },
+  "w3_dataset_imma_limit100": {
+    "params": {
+      "week": 3,
+      "limit": 100,
+      "dataset": "IMMA"
+    },
+    "digest": "1bae50462789d81dffef06aa0af26cba341b1ce5185236968685e5211dae5693",
+    "props_digest": "303509b8fce5cfb1d25a5edf2d65bc9b30993c9d9c503014b110570f15380360",
+    "matched": 323,
+    "returned": 100
+  },
+  "_meta": {
+    "recorded_at": "2026-12-02T23:02:50+00:00",
+    "snapshots_sha256": {
+      "week1": "bdd491b6fdedd14f9ed98760fbbffd11fb7bc51d95dc476db0f7d068313f6942",
+      "week3": "100148b712f520f02db2d97896a5b7eb30103c66cfd2afab10188d0b955c53a0"
+    },
+    "versions": {
+      "shapely": "2.2.0",
+      "geopandas": "0.14.0",
+      "pyarrow": "17.0.0",
+      "pandas": "2.1.3",
+      "numpy": "1.26.2",
+      "geos": "3.14.1"
+    },
+    "digest": "sha256 of features (coordinates rounded to 6 decimals) and matched"
+  }
+}

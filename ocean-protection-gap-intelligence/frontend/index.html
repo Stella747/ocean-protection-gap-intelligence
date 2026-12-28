@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ocean Protection Gap Intelligence Tool - Portfolio Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Empty icon: stops the browser requesting /favicon.ico (404 in the console). -->
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="disclaimer-banner" aria-label="About these findings">
+    Indicative findings only. An area with no protection status may still be
+    ecologically important, and nothing on this map is a recommendation to
+    protect an area.
+  </header>
+  <aside class="portfolio-demo-banner" aria-label="Synthetic portfolio data notice">
+    <strong>Synthetic portfolio demo.</strong> Every shape and figure comes from six fabricated toy polygons.
+    No competition, restricted-source, private AWS, or production data is included.
+  </aside>
+
+  <main class="layout">
+    <aside class="dashboard">
+      <h1>Ocean Protection Gap Intelligence Tool</h1>
+
+      <!-- Always visible: theme, text size and colour scheme (display.js). -->
+      <section id="display-panel" class="panel-card display-panel"></section>
+
+      <!-- Always visible: the country search and, until dismissed, the "Start here" steps (tabs.js). -->
+      <section id="country-search" class="panel-card"></section>
+
+      <section id="start-here" class="start-here" aria-labelledby="start-here-title" hidden>
+        <div class="start-here-head">
+          <h2 id="start-here-title">Start here</h2>
+          <button type="button" class="start-here-close" id="start-here-close" aria-label="Hide the Start here steps">&times;</button>
+        </div>
+        <ol class="start-here-steps">
+          <li><button type="button" class="link-button" data-start="country">Find a country</button>: see how much of its waters are protected and its fishing pressure.</li>
+          <li><button type="button" class="link-button" data-start="gaps">Turn on gaps</button>: important areas with no protection found.</li>
+          <li><button type="button" class="link-button" data-start="ask">Ask a question</button>: risk rankings with evidence, "zoom to Fiji" or "zoom to the Great Barrier Reef Marine Park".</li>
+          <li><button type="button" class="link-button" data-start="upload">Upload your own data</button>: add a GeoJSON file to the map; the filters apply to it too.</li>
+          <li><button type="button" class="link-button" data-start="tour">Take the 2-minute tour</button>: how protection grew, and where it matters most. It starts only when you click.</li>
+        </ol>
+      </section>
+
+      <!-- Four tabs (tabs.js). Buttons read Ask, Explore, Analyse, Data; the panels stay in this DOM
+           order (Ask, Analyse, Explore, Data) so the chat comes before the report and the filters. -->
+      <div class="tab-list" role="tablist" aria-label="Sidebar sections">
+        <button type="button" role="tab" id="tab-ask" aria-controls="tabpanel-ask" aria-selected="true">Ask</button>
+        <button type="button" role="tab" id="tab-explore" aria-controls="tabpanel-explore" aria-selected="false" tabindex="-1">Explore</button>
+        <button type="button" role="tab" id="tab-analyse" aria-controls="tabpanel-analyse" aria-selected="false" tabindex="-1">Analyse</button>
+        <button type="button" role="tab" id="tab-data" aria-controls="tabpanel-data" aria-selected="false" tabindex="-1">Data</button>
+      </div>
+
+      <div id="tabpanel-ask" class="tab-panel" role="tabpanel" aria-labelledby="tab-ask">
+        <section id="agents-panel" class="panel-card"></section>
+      </div>
+
+      <div id="tabpanel-analyse" class="tab-panel" role="tabpanel" aria-labelledby="tab-analyse">
+        <section id="compare-panel" class="panel-card"></section>
+
+        <section id="report-panel" class="panel-card"></section>
+
+        <section id="share-panel" class="panel-card"></section>
+      </div>
+
+      <div id="tabpanel-explore" class="tab-panel" role="tabpanel" aria-labelledby="tab-explore">
+        <section id="filters-panel" class="panel-card"></section>
+
+        <section id="gaps-panel" class="panel-card"></section>
+
+        <section id="timeline-panel" class="panel-card"></section>
+
+        <section id="priority-panel" class="panel-card"></section>
+
+        <section id="overlap-panel" class="panel-card"></section>
+
+        <section id="well-protected-panel" class="panel-card"></section>
+
+        <section id="draw-panel" class="panel-card"></section>
+
+        <section class="stat-card">
+          <span class="stat-label">By dataset</span>
+          <ul id="dataset-breakdown" class="breakdown-list"></ul>
+        </section>
+      </div>
+
+      <div id="tabpanel-data" class="tab-panel" role="tabpanel" aria-labelledby="tab-data">
+        <!-- One card for both data-source lists: the sources (sourcesPanel.js) and what is loaded now (dataSources.js). -->
+        <div class="panel-card sources-card">
+          <section id="sources-panel" aria-labelledby="sources-panel-title">
+            <h2 id="sources-panel-title">Data sources</h2>
+            <div id="sources-panel-body"></div>
+          </section>
+          <section id="data-sources" class="sources-loaded" aria-label="What is loaded now"></section>
+        </div>
+
+        <section id="glossary-panel" class="panel-card" aria-label="Glossary"></section>
+
+        <section class="upload-card">
+          <h2>Upload your own dataset</h2>
+          <p class="hint">Add your own regions to the map. GeoJSON only (.geojson or .json FeatureCollection) - no other file formats are accepted.</p>
+          <label for="dataset-upload">Upload dataset (GeoJSON only)</label>
+          <input
+            type="file"
+            id="dataset-upload"
+            name="dataset-upload"
+            accept=".geojson,.json,application/geo+json,application/json"
+          />
+          <p id="upload-status" class="upload-status" role="status" aria-live="polite" data-upload-status></p>
+        </section>
+
+        <section id="data-notes" class="panel-card" aria-label="Data notes"></section>
+
+        <section class="panel-card build-card" aria-label="Build status">
+          <h2>Build status</h2>
+          <div id="build-status" class="build-status"><p class="subtitle">Status: not available</p></div>
+        </section>
+
+        <footer class="citation">
+          Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. <a href="https://doi.org/10.14284/699" target="_blank" rel="noopener">https://doi.org/10.14284/699</a>
+        </footer>
+      </div>
+    </aside>
+
+    <div id="map"></div>
+
+    <!-- Moved onto the map by mapOverlays.js (Leaflet controls): the legend (bottom right), and the
+         country card with the selected region's details (bottom left). -->
+    <div class="map-overlay-source" hidden>
+      <section id="legend" class="panel-card" aria-label="Map legend"></section>
+      <section id="country-panel" aria-live="polite"></section>
+      <section id="selected-region" class="selected-region"></section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

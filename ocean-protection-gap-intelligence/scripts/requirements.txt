@@ -1,0 +1,10 @@
+# Dependencies for scripts that are not part of the backend image.
+# backend/requirements.txt is unchanged.
+
+# scripts/sync_requirements.py, network mode only (--from-file needs nothing).
+# Pinned to the version installed and tested (spec requirements-sync-agent).
+botocore==1.44.1
+
+# --- dev (tests; install only with approval) ---
+# pytest
+# hypothesis

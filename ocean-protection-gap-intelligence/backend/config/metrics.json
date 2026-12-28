@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "area_crs": "EPSG:6933",
+  "protected": {
+    "datasets": ["WDPA", "MPATLAS"],
+    "exclude_statuses": ["Proposed"],
+    "notes": "WDPA polygons (protected areas and OECMs) plus MPAtlas designated zones. Overlaps are merged, so nothing counts twice. WDPA point sites cannot be overlaid and are left out."
+  },
+  "highly_protected": {
+    "source_dataset": "MPATLAS",
+    "level_field": "protection_mpaguide_level",
+    "levels": ["full", "high"],
+    "well_protected_min_pct": 50,
+    "notes": "Well protected (decided by the user on 26 Nov 2026): an important area at least well_protected_min_pct percent of which lies inside MPAtlas zones at these levels (overlapping zones counted once), computed by scripts/build_gaps.py. Decided by the team on 24 Nov 2026: MPAtlas MPA Guide levels full and high, from MPAtlas only. Zones graded unknown (451 of the 1,567 designated zones, about 29%) are not counted as highly protected. Countries with no MPAtlas zones show 0%, which means not graded, not no protection. To change the definition, change the list here."
+  },
+  "important": {
+    "datasets": ["EBSA", "IMMA", "KBA", "ISRA"],
+    "marine_only": {
+      "KBA": {"min_area_at_sea_km2": 1}
+    },
+    "notes": "Datasets without data yet are skipped automatically. KBAs cover land, freshwater and sea, so a KBA counts only when more than min_area_at_sea_km2 of it lies in the sea (inside the EEZ pieces of data/processed/eez.parquet, measured in area_crs). Applied by scripts/build_stats.py (stats and gaps) only; the snapshots and the graded counts keep every KBA. Decision 23 Nov: 1 km2 keeps 4,679 of 16,222 KBAs (March 2026 release, measured on the raw shapes). KBAs entirely on the high seas would be missed, because the EEZ data stops at national waters."
+  },
+  "pressure": {
+    "method": "gfw_fishing_hours_density_tertiles",
+    "source_dataset": "public-global-fishing-effort",
+    "year": 2024,
+    "unit": "AIS apparent fishing hours per 1000 km2 of EEZ",
+    "levels": ["low", "medium", "high"],
+    "notes": "Decided by the user on 30 Nov 2026: Global Fishing Watch AIS apparent fishing effort (4Wings API, 0.1 degree cells, calendar year 2024), summed over each sovereign's EEZs (ISO_SOV1, as build_stats.py) and divided by EEZ area; pressure_level = thirds of that density across all countries with an EEZ. Built by scripts/build_pressure.py (backend/services/pressure.py) into data/processed/pressure/ and merged into the country stats. Indicative only: AIS covers only vessels that carry and transmit it, so small-scale fisheries are under-represented. High seas are not included. Organizer guidance on the method is still welcome."
+  }
+}

@@ -1,0 +1,154 @@
+{
+    "milestone_date":  "2026-11-28",
+    "must_have":  {
+                      "Map visibility":  [
+                                             {
+                                                 "description":  "The world map is large, prominently displayed, and is the visual centerpiece of the page"
+                                             },
+                                             {
+                                                 "description":  "Countries and their Exclusive Economic Zones (EEZs, i.e. the waters under each country\u0027s jurisdiction) are displayed on the map. WWF clarified their original \u0027regions\u0027 wording meant this, not broad groupings like \u0027Arctic\u0027/\u0027Latin America\u0027 (see map-continental-regions below)."
+                                             },
+                                             {
+                                                 "description":  "Important, unprotected, or pressured areas are visually highlighted on the map"
+                                             }
+                                         ],
+                      "Map interaction":  [
+                                              {
+                                                  "description":  "Selecting/searching a country zooms the map in on and highlights that country and its EEZ waters (the \u0027national view\u0027)"
+                                              },
+                                              {
+                                                  "description":  "Selecting a country shows its name, the dataset(s) it comes from, and protection stats: % protected, % highly/fully protected, % of important areas protected, and pressure level"
+                                              }
+                                          ],
+                      "Map navigation":  [
+                                             {
+                                                 "description":  "User can zoom in and out on the map"
+                                             },
+                                             {
+                                                 "description":  "User can move/pan around the map"
+                                             }
+                                         ],
+                      "Map layers":  [
+                                         {
+                                             "description":  "Each dataset (MPA, OECM, KBA, EBSA, IMMA, ISRA, ...) is an independent layer that can be turned on/off, viewed in isolation, or viewed overlapping with the others. WWF flagged this as fundamental."
+                                         },
+                                         {
+                                             "description":  "An \u0027opportunities \u0026 gaps\u0027 mode highlights/treats any important area that is not within an MPA or OECM as a gap"
+                                         },
+                                         {
+                                             "description":  "User can choose which important-area types (KBA, EBSA, IMMA, ISRA, ...) to include in the gap analysis, singly or combined"
+                                         }
+                                     ],
+                      "Filters":  [
+                                      {
+                                          "description":  "Data can be filtered by dataset (MPA, OECM, KBA, ISRA, EBSA, IMMA, ...), with multiple datasets viewable at once"
+                                      },
+                                      {
+                                          "description":  "Data can be filtered by country, and insights/stats can be calculated for a specific country"
+                                      },
+                                      {
+                                          "description":  "Data can be filtered by CATEGORY (already protected, should be protected, pressure) - WWF renamed this from \u0027regions\u0027 to \u0027categories\u0027, reserving \u0027regions\u0027 for geographic groupings instead"
+                                      },
+                                      {
+                                          "description":  "Data can be filtered/searched by region name"
+                                      }
+                                  ],
+                      "Chat":  [
+                                   {
+                                       "description":  "The chat can provide insights/calculations (not just raw data) about a selected category/region"
+                                   },
+                                   {
+                                       "description":  "User can ask the chat to query data matching specified conditions"
+                                   },
+                                   {
+                                       "description":  "The chat can be used to change the site\u0027s filters"
+                                   },
+                                   {
+                                       "description":  "The chat can be used to manipulate the map (e.g. zoom/pan to a place)"
+                                   }
+                               ],
+                      "Data ingestion":  [
+                                             {
+                                                 "description":  "The site displays information about currently available data sources"
+                                             }
+                                         ],
+                      "Insights":  [
+                                       {
+                                           "description":  "The site displays a standing banner clarifying that missing protection status does not mean an area isn\u0027t important, and that findings are indicative only, not a recommendation to protect an area"
+                                       }
+                                   ],
+                      "Reports":  [
+                                      {
+                                          "description":  "User can export key insights/statistics for a selected region or set of regions"
+                                      }
+                                  ]
+                  },
+    "optional":  {
+                     "Map user-defined":  [
+                                              {
+                                                  "description":  "User can define a custom, non-official region by describing it in chat (e.g. \"the Pacific region covers the EEZs of Fiji, Papua New Guinea and the Solomon Islands\") and have the map group/highlight it accordingly"
+                                              },
+                                              {
+                                                  "description":  "User can draw their own custom area directly on the map"
+                                              }
+                                          ],
+                     "Map interaction":  [
+                                             {
+                                                 "description":  "Clicking a country/region on the map displays additional information about it"
+                                             },
+                                             {
+                                                 "description":  "The map can zoom in on/highlight a specific MPA or seascape (sub-national view), e.g. based on instructions given in chat"
+                                             },
+                                             {
+                                                 "description":  "It is possible to select several regions at once"
+                                             },
+                                             {
+                                                 "description":  "Selected regions can be exported"
+                                             },
+                                             {
+                                                 "description":  "The map displays new regions after the user uploads their own data source. Uploaded data must be in GeoJSON format - the only format the upload control is required to accept, see data-upload-new-dataset - this is the concrete, testable form of a WWF ask (\u0027map displays new regions after a new data source is provided\u0027) that WWF\u0027s own reviewer flagged as unclear - treat this criterion as covering it."
+                                             }
+                                         ],
+                     "Map layers":  [
+                                        {
+                                            "description":  "Shows which important areas are already well protected, using MPAtlas protection-level data"
+                                        },
+                                        {
+                                            "description":  "User can compare/see where several types of important areas (IMMA, EBSA, KBA, ISRA, ...) converge/overlap"
+                                        }
+                                    ],
+                     "Filters":  [
+                                     {
+                                         "description":  "Filters also apply to newly uploaded user data, not just the original dataset"
+                                     },
+                                     {
+                                         "description":  "User can choose to display only the overlap between filtered categories (in addition to the default of layering categories on top of each other)"
+                                     }
+                                 ],
+                     "Session Sharing":  [
+                                             {
+                                                 "description":  "The site provides a shareable link that reproduces the same view for another user"
+                                             }
+                                         ],
+                     "Insights":  [
+                                      {
+                                          "description":  "The site explains what each dataset/region type means (legend or glossary)"
+                                      }
+                                  ]
+                 },
+    "extra":  {
+                  "Chat":  [
+                               {
+                                   "description":  "The chat can be used to summarize a report/insights"
+                               }
+                           ],
+                  "Data ingestion":  [
+                                         {
+                                             "description":  "User can submit/upload a new dataset. GeoJSON is the only supported upload format (.geojson/.json FeatureCollection) - the UI should make this explicit (e.g. in a label, hint text, or accept filter) rather than leaving the format unstated."
+                                         }
+                                     ]
+              },
+    "gimmick":  {
+
+                }
+}

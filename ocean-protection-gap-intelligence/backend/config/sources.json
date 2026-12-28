@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "notes": "Release schedule from docs/contracts.md section 2. Licence and citation texts are added as they are found; null means not recorded.",
+  "sources": [
+    {"id": "WDPA", "label": "WDPA: protected areas and OECMs", "release_week": 1, "release_date": "2026-11-04",
+     "licence": "UNEP-WCMC WDPA and OECM Data License (non-commercial use only, no redistribution)",
+     "citation": "UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected Areas (WDPA) [On-line], November 2026, Cambridge, UK: UNEP-WCMC and IUCN. Available at: https://www.protectedplanet.net"},
+    {"id": "EBSA", "label": "EBSA: ecologically or biologically significant areas", "release_week": 2, "release_date": "2026-11-07", "licence": null, "citation": null},
+    {"id": "IMMA", "label": "IMMA: important marine mammal areas", "release_week": 3, "release_date": "2026-11-14",
+     "licence": "CC BY-NC-SA 4.0 (non-commercial use only)",
+     "citation": "IUCN MMPATF (2025) Global Dataset of Important Marine Mammal Areas (IUCN-IMMA)."},
+    {"id": "KBA", "label": "KBA: key biodiversity areas", "release_week": 4, "release_date": "2026-11-21", "licence": null, "citation": null},
+    {"id": "ISRA", "label": "ISRA: important shark and ray areas", "release_week": 5, "release_date": "2026-11-28",
+     "licence": "IUCN SSC SSG-ISRA User Agreement (February 2026): research, education or conservation use, no commercial use. Shown on this challenge map as an accepted risk; the ISRA logo is not used",
+     "citation": "IUCN SSC Shark Specialist Group. 2026. Dataset of Important Shark and Rays Areas (IUCN SSC SSG-ISRA). Made available under a User License Agreement by the IUCN SSC Shark Specialist Group and accessible via the ISRA e-atlas. Available at: https://sharkrayareas.org/e-atlas/ Accessed February 2026."},
+    {"id": "GFW", "label": "GFW: Global Fishing Watch", "release_week": 6, "release_date": "2026-12-05", "licence": null, "citation": null},
+    {"id": "MPATLAS", "label": "MPATLAS: MPAtlas zones", "release_week": null, "release_date": null,
+     "licence": "Marine Conservation Institute terms (non-commercial use only)",
+     "citation": "Marine Conservation Institute (2026). MPAtlas [On-line], September 2026 release. Glen Ellen, CA. Available at: https://mpatlas.org. MPAtlas builds on WDPA records: UNEP-WCMC and IUCN, Protected Planet: The World Database on Protected Areas (WDPA) [via MPAtlas, 09-2026], Cambridge, UK: UNEP-WCMC and IUCN. Available at: https://www.protectedplanet.net"}
+  ]
+}

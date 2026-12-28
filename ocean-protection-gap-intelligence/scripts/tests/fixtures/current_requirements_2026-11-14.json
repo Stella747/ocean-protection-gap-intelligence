@@ -1,0 +1,52 @@
+{
+  "milestone_date": "2026-11-14",
+  "must_have": {
+    "Map visibility": [
+      {"description": "The world map is large, clearly visible, and is the visual centerpiece of the page"},
+      {"description": "Countries and their Exclusive Economic Zones (EEZs, i.e. the waters under each country's jurisdiction) are displayed on the map. WWF clarified their original 'regions' wording meant this, not broad groupings like 'Arctic'/'Latin America' (see map-continental-regions below)."},
+      {"description": "Important, unprotected, or pressured areas are visually highlighted on the map"}
+    ],
+    "Map interaction": [
+      {"description": "Selecting/searching a country zooms the map in on and highlights that country and its EEZ waters (the 'national view')"},
+      {"description": "Selecting a country shows its name, the dataset(s) it comes from, and protection stats: % protected, % highly/fully protected, % of important areas protected, and pressure level"}
+    ],
+    "Map navigation": [
+      {"description": "User can zoom in and out on the map"},
+      {"description": "User can move/pan around the map"}
+    ],
+    "Map layers": [
+      {"description": "Each dataset (MPA, OECM, KBA, EBSA, IMMA, ISRA, ...) is an independent layer that can be turned on/off, viewed in isolation, or viewed overlapping with the others. WWF flagged this as fundamental."},
+      {"description": "An 'opportunities & gaps' mode highlights/treats any important area that is not within an MPA or OECM as a gap"},
+      {"description": "User can choose which important-area types (KBA, EBSA, IMMA, ISRA, ...) to include in the gap analysis, singly or combined"}
+    ],
+    "Filters": [
+      {"description": "Data can be filtered by dataset (MPA, OECM, KBA, ISRA, EBSA, IMMA, ...), with multiple datasets viewable at once"},
+      {"description": "Data can be filtered by country, and insights/stats can be calculated for a specific country"},
+      {"description": "Data can be filtered by CATEGORY (already protected, should be protected, pressure) - WWF renamed this from 'regions' to 'categories', reserving 'regions' for geographic groupings instead"},
+      {"description": "Data can be filtered/searched by region name"}
+    ],
+    "Chat": [
+      {"description": "The chat can provide insights/calculations (not just raw data) about a selected category/region"},
+      {"description": "User can ask the chat to query data matching specified conditions"},
+      {"description": "The chat can be used to change the site's filters"},
+      {"description": "The chat can be used to manipulate the map (e.g. zoom/pan to a place)"}
+    ],
+    "Data ingestion": [
+      {"description": "The site displays information about currently available data sources"}
+    ],
+    "Insights": [
+      {"description": "The site displays a standing banner clarifying that missing protection status does not mean an area isn't important, and that findings are indicative only, not a recommendation to protect an area"}
+    ],
+    "Reports": [
+      {"description": "User can export key insights/statistics for a selected region or set of regions"}
+    ]
+  },
+  "optional": {
+    "Map interaction": [
+      {"description": "Clicking a country/region on the map displays additional information about it"},
+      {"description": "It is possible to select several regions at once"}
+    ]
+  },
+  "extra": {},
+  "gimmick": {}
+}

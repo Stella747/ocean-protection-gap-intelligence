@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "name": "toy_protected_areas",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "site_id": "PA-1", "name": "Toy Marine Park X" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[10.2, 10.2], [10.8, 10.2], [10.8, 10.8], [10.2, 10.8], [10.2, 10.2]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "site_id": "PA-2", "name": "Toy Reserve Y" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[12.3, 10.3], [12.9, 10.3], [12.9, 10.9], [12.3, 10.9], [12.3, 10.3]]]
+      }
+    }
+  ]
+}

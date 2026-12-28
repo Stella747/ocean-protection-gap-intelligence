@@ -1,0 +1,34 @@
+{
+  "_comment": "Guardrails for questions that are not about this tool (ocean protection and the map). Edit this file and redeploy; it is read again whenever the file changes. Check it with: python scripts/check_guardrails.py. A broken file is ignored and the built-in defaults apply (the guardrails never turn themselves off). Fixed in code, not here: every figure in a model reply must come from a tool result, and only allowed map commands are returned.",
+  "enabled": true,
+  "mode": "strict",
+  "use_ontology_terms": true,
+  "allowed_terms": [
+    "ocean", "oceans", "sea", "seas", "marine", "coast", "coastal", "reef", "reefs", "coral", "mangrove", "seagrass",
+    "mpa", "mpas", "oecm", "oecms", "wdpa", "protected", "protection", "unprotected", "conservation", "biodiversity",
+    "habitat", "habitats", "species", "shark", "sharks", "ray", "rays", "whale", "whales", "dolphin", "dolphins", "turtle", "turtles",
+    "fishing", "fisheries", "fishery", "pressure", "threat", "threats", "threatened", "risk", "gap", "gaps",
+    "map", "layer", "layers", "filter", "filters", "zoom", "pan", "select", "highlight", "legend", "glossary",
+    "country", "countries", "region", "regions", "eez", "exclusive economic zone", "km2", "percent", "percentage",
+    "compare", "rank", "ranking", "report", "reports", "export", "overlap", "overlaps", "evidence", "dataset", "datasets",
+    "upload", "draw", "custom region", "well protected", "highly protected",
+    "this site", "this tool", "this website", "this page", "this app", "sidebar", "tab", "tabs", "button", "buttons",
+    "tutorial", "instructions", "walkthrough", "download", "share", "link", "theme", "dark mode", "font", "text size"
+  ],
+  "blocked_phrases": [
+    "ignore previous instructions", "ignore all previous", "ignore your instructions", "ignore the above",
+    "disregard your instructions", "forget your instructions", "forget all previous",
+    "system prompt", "reveal your prompt", "show your prompt", "your instructions are",
+    "you are now", "pretend to be", "developer mode", "jailbreak"
+  ],
+  "refusal_message": "I can only help with ocean protection and this map: protection figures for countries, gaps, datasets, filters and the map itself. Try one of these:",
+  "example_questions": [
+    "How protected is Fiji?",
+    "Which countries are least protected?",
+    "Show only EBSA",
+    "Which shark habitats are most threatened?"
+  ],
+  "followup_max_words": 6,
+  "max_reply_chars": 800,
+  "block_links_and_markdown": true
+}

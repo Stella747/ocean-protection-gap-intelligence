@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "notes": "Chat-specific word lists (spec .kiro/specs/chat): country aliases, comparators, directions and examples. Dataset, category and metric words are in backend/config/ontology.json. Phrases are matched after normalisation: lower case, accents removed, punctuation and hyphens turned into spaces. A value that is a list is ambiguous and makes the chat ask which one was meant. ISO3 codes are recognised only when typed in capitals (lower-case codes clash with English words such as 'can' and 'pan').",
+  "country_aliases": {
+    "us": "USA", "u s": "USA", "u s a": "USA", "america": "USA", "united states of america": "USA",
+    "uk": "GBR", "u k": "GBR", "britain": "GBR", "great britain": "GBR", "england": "GBR", "scotland": "GBR", "wales": "GBR",
+    "uae": "ARE", "emirates": "ARE",
+    "russian federation": "RUS",
+    "cote d ivoire": "CIV",
+    "comoros": "COM",
+    "mauritius": "MUS",
+    "somalia": "SOM",
+    "timor leste": "TLS", "timor": "TLS",
+    "cabo verde": "CPV",
+    "turkiye": "TUR",
+    "viet nam": "VNM",
+    "burma": "MMR",
+    "holland": "NLD", "the netherlands": "NLD",
+    "drc": "COD", "dr congo": "COD", "congo kinshasa": "COD",
+    "congo brazzaville": "COG",
+    "congo": ["COD", "COG"],
+    "korea": ["KOR", "PRK"],
+    "republic of korea": "KOR",
+    "png": "PNG",
+    "bosnia": "BIH",
+    "trinidad": "TTO",
+    "st kitts": "KNA", "st kitts and nevis": "KNA",
+    "st lucia": "LCA",
+    "st vincent": "VCT", "st vincent and the grenadines": "VCT",
+    "federated states of micronesia": "FSM",
+    "iran islamic republic of": "IRN"
+  },
+  "comparators": {
+    "less than or equal to": "<=", "at most": "<=", "no more than": "<=", "up to": "<=", "<=": "<=",
+    "greater than or equal to": ">=", "at least": ">=", "no less than": ">=", ">=": ">=",
+    "less than": "<", "lower than": "<", "fewer than": "<", "below": "<", "under": "<", "<": "<",
+    "more than": ">", "greater than": ">", "higher than": ">", "above": ">", "over": ">", ">": ">",
+    "exactly": "=", "equal to": "=", "equals": "=", "=": "="
+  },
+  "directions": {
+    "north": "north", "up": "north", "northward": "north", "northwards": "north",
+    "south": "south", "down": "south", "southward": "south", "southwards": "south",
+    "east": "east", "right": "east", "eastward": "east", "eastwards": "east",
+    "west": "west", "left": "west", "westward": "west", "westwards": "west"
+  },
+  "examples": {
+    "insight": "How protected is Fiji?",
+    "query": "Which countries are below 10% protected?",
+    "filter": "Show only EBSA and IMMA",
+    "map": "Zoom to Australia"
+  }
+}

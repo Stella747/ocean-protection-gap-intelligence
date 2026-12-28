@@ -1,0 +1,20 @@
+{
+  "_comment": "Settings for the Bedrock chat agent (spec knowledge-and-agent). Enabled 25 Nov on the user's decision (organizers: the app role may call Bedrock; IMMA-derived figures may be sent to Bedrock in the team account). If Bedrock cannot be reached the rule-based chat answers. Environment overrides: CHAT_AGENT_ENABLED, CHAT_AGENT_MODEL_ID, CHAT_KB_ID. Credentials come only from the standard AWS credential chain.",
+  "enabled": true,
+  "region": "eu-west-3",
+  "model_id": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "kb_id": "",
+  "temperature": 0,
+  "max_output_tokens": 600,
+  "max_tool_calls": 4,
+  "timeout_seconds": 8,
+  "max_input_tokens": 8000,
+  "history_turns": 6,
+  "allow_imma_derived": true,
+  "debug_log_messages": false,
+  "limits": {
+    "per_session_per_hour": 30,
+    "per_process_per_day": 500,
+    "daily_token_budget": 1000000
+  }
+}
