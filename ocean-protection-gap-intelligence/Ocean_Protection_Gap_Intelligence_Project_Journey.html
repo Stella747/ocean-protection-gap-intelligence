@@ -1,0 +1,227 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Ocean Protection Gap Intelligence — Project Journey</title><style>
+@page { size: A4; margin: 18mm 16mm 19mm; }
+* { box-sizing: border-box; }
+body { margin:0; color:#17323d; font-family:"Segoe UI",Arial,sans-serif; font-size:10.5pt; line-height:1.52; }
+body::before { content:"PROJECT SHOWCASE · OCEAN PROTECTION GAP INTELLIGENCE"; position:fixed; top:-12mm; left:0; right:0; color:#5b7b83; font-size:7.5pt; letter-spacing:.12em; border-bottom:1px solid #d5e5e2; padding-bottom:2.5mm; }
+body::after { content:"Global Data Science Challenge · December 2026"; position:fixed; bottom:-12mm; left:0; right:0; color:#6f888d; text-align:center; font-size:7.5pt; border-top:1px solid #d5e5e2; padding-top:2.5mm; }
+h1 { color:#06394b; font-size:28pt; line-height:1.05; margin:0 0 5mm; letter-spacing:-.03em; }
+h1 + h2 { color:#0a7e78; font-size:16pt; font-weight:500; margin-top:0; }
+h2 { color:#07576b; font-size:19pt; line-height:1.15; margin:10mm 0 3mm; break-after:avoid; }
+h3 { color:#0a7e78; font-size:13.5pt; margin:7mm 0 2mm; break-after:avoid; }
+p { margin:0 0 3.6mm; orphans:3; widows:3; }
+strong { color:#06394b; }
+a { color:#087d78; text-decoration:none; }
+code { font-family:Consolas,monospace; font-size:9pt; color:#07576b; background:#edf7f5; padding:.3mm 1mm; border-radius:2px; }
+figure { margin:5mm 0 7mm; }
+figure img { display:block; width:100%; max-height:112mm; object-fit:cover; border-radius:4mm; box-shadow:0 3mm 8mm rgba(0,45,56,.18); }
+p img { max-width:100%; }
+blockquote { margin:6mm 0; padding:5mm 6mm; background:#eaf8f5; border-left:4px solid #0aa38f; color:#07576b; font-size:12pt; font-weight:600; }
+hr { border:0; height:1px; background:linear-gradient(90deg,#0aa38f,#d7ebe7,transparent); margin:8mm 0; }
+ul,ol { margin:0 0 4mm 6mm; padding-left:5mm; }
+li { margin:1.2mm 0; padding-left:1mm; }
+table { width:100%; border-collapse:collapse; margin:4mm 0 7mm; font-size:9.2pt; break-inside:auto; }
+thead { display:table-header-group; }
+th { padding:2.6mm 3mm; color:white; background:#07576b; text-align:left; font-weight:700; }
+td { padding:2.5mm 3mm; border-bottom:1px solid #d8e7e4; vertical-align:top; }
+tbody tr:nth-child(even) { background:#f2f8f7; }
+tr { break-inside:avoid; }
+h2:nth-of-type(1) { margin-top:7mm; }
+@media print { a { color:#07576b; } }
+</style></head><body><h1>Ocean Protection Gap Intelligence</h1>
+<h2>Our journey from fragmented marine data to grounded, interactive decision support</h2>
+<figure><img src="../demo_video/reference_style/slides/title.png" alt="Ocean Protection Gap Intelligence"></figure>
+<p><strong>Project showcase report · Global Data Science Challenge · December 2026</strong></p>
+<blockquote>We built more than an ocean map. We built a traceable path from source data to country evidence, protection-gap analysis, natural-language answers, and responsible interpretation.</blockquote>
+<hr>
+<h2>Executive summary</h2>
+<p>Ocean-conservation evidence is rich but fragmented. Protected-area records, ecologically important areas, marine-mammal habitats, shark and ray areas, fishing-pressure indicators, and national marine boundaries are maintained in different sources and formats. Analysts can spend more time assembling the evidence than interpreting it.</p>
+<p>We built the <strong>Ocean Protection Gap Intelligence Tool</strong> to bring those signals together in one interactive experience. A user can search for a country, inspect its Exclusive Economic Zone, compare reported protection with important marine areas, reveal indicative protection gaps, examine fishing pressure, and ask natural-language questions while keeping the supporting figures and map visible.</p>
+<p>The project evolved rapidly from an initial starter application on <strong>5 November 2026</strong> to a live AWS deployment with a modular data pipeline, FastAPI backend, browser-based geospatial interface, rule-based analytical tools, Amazon Bedrock integration, grounding checks, privacy controls, guardrails, reports, and repeatable CI/CD. Repository release records show more than <strong>1,000 automated tests</strong> passing at later milestones, along with API smoke checks, ontology validation, guardrail validation, browser interaction checks, and live post-deployment verification.</p>
+<p>Our strongest achievement is the combination of breadth and discipline: broad analytical capability, explicit data contracts, transparent caveats, deterministic fallback when AI is unavailable, and measured engineering responses to real constraints such as a <strong>512 MB ECS task limit</strong>.</p>
+<h2>At a glance</h2>
+<table><thead><tr><th>Area</th><th>What we achieved</th></tr></thead><tbody>
+<tr><td>Product</td><td>Interactive country, EEZ, protection, biodiversity, pressure, gap, comparison, overlap, region, and report workflows</td></tr>
+<tr><td>Data</td><td>A cumulative, registry-driven pipeline covering WDPA/OECM, EBSA, IMMA, KBA, ISRA, MPAtlas, fishing pressure, and EEZ context</td></tr>
+<tr><td>Scale</td><td>A recorded week-four snapshot of <strong>34,875 rows</strong>, including <strong>17,994 WDPA</strong> and <strong>16,222 KBA</strong> records</td></tr>
+<tr><td>Geospatial analysis</td><td>Country statistics, gap geometry, overlap analysis, drawn-area summaries, priority scoring, and zoom-aware map delivery</td></tr>
+<tr><td>AI</td><td>Hybrid deterministic rules and Amazon Bedrock, with tool-grounded figures, output checks, budget controls, and graceful fallback</td></tr>
+<tr><td>Quality</td><td>Later release records report <strong>1,000+ passing tests</strong>, 104/104 requirement-derived chat cases on both chat endpoints, and repeated smoke/browser checks</td></tr>
+<tr><td>Delivery</td><td>Processed data in S3, container builds in CodeBuild, images in ECR, deployment to ECS, and a public load-balanced application</td></tr>
+<tr><td>Demonstration</td><td>A live application plus short and long-form Full HD narrated demo videos</td></tr>
+</tbody></table>
+<h2>The challenge we set out to solve</h2>
+<p>The global ambition to protect 30% of the ocean by 2030 is easy to state. The difficult work is understanding where protection is reported, where ecologically important areas occur, what pressure those areas face, how complete the evidence is, and where an analyst should investigate next.</p>
+<p>The source material does not arrive as one clean, uniform database. Each dataset has its own vocabulary, geometry, licence, update cycle, and analytical meaning. A robust solution therefore needed to solve several problems together:</p>
+<ul>
+<li>standardise heterogeneous marine datasets without erasing their provenance;</li>
+<li>calculate country-level figures without double-counting overlapping polygons;</li>
+<li>display large geospatial layers within a small cloud-memory budget;</li>
+<li>expose gaps and priorities without presenting them as policy recommendations;</li>
+<li>allow natural-language interaction without allowing a model to invent statistics;</li>
+<li>keep restricted or non-commercial data out of inappropriate storage and exports;</li>
+<li>support weekly challenge releases without hard-coding the application to one week.</li>
+</ul>
+<h2>Our journey</h2>
+<h3>Phase 1 — Build the foundation</h3>
+<p>The project started as a basic application on <strong>5 November</strong>. By mid-November, we had established the core repository structure, country and EEZ layers, a modular frontend, documented endpoint contracts, a dataset registry, dataset-specific loaders, country statistics, filters, and compatibility with graded endpoints.</p>
+<p>The critical design decision was to separate <strong>dataset ingestion</strong> from <strong>runtime delivery</strong>. Raw data is transformed offline into cumulative processed artifacts. The application reads those artifacts rather than performing every expensive spatial operation during a web request. This made later additions possible without destabilising the original API contracts.</p>
+<h3>Phase 2 — Turn layers into analysis</h3>
+<p>On <strong>19 November</strong>, the product moved beyond displaying data. We introduced offline gap computation, gap APIs, a map layer and legend, and an early rule-based chat design. By <strong>21 November</strong>, a shared ontology and registry-based Query Engine supported multiple analytical and map tools.</p>
+<p>This phase established a principle that remained central throughout the project: the assistant should call deterministic tools for facts and map actions. Language generation could improve accessibility, but calculations and figures had to remain traceable to application data.</p>
+<h3>Phase 3 — Scale the map under real constraints</h3>
+<p>As KBA, WDPA, regional views, reports, and shareable states were added, the application encountered its most serious infrastructure constraint. Loading the complete week-four geometry exceeded <strong>525 MB</strong>, causing ECS tasks to terminate with exit code 137 under the 512 MB task limit.</p>
+<p>We redesigned the path rather than simply increasing infrastructure. Attribute data was cached separately from geometry. Sampling occurred before geometry reads. Bounding boxes, zoom-dependent simplification, fair dataset sampling, request cancellation, and concurrency control reduced measured peaks to approximately:</p>
+<ul>
+<li><strong>275 MB</strong> for the default request;</li>
+<li><strong>320 MB</strong> with regions and gaps;</li>
+<li><strong>416 MB</strong> at a 5,000-feature limit.</li>
+</ul>
+<p>The result was a more efficient architecture and a clear understanding of where memory was consumed.</p>
+<h3>Phase 4 — Add grounded intelligence</h3>
+<p>The assistant evolved from rules to a hybrid of deterministic tools and Amazon Bedrock. A live comparison between candidate models recorded correct tool selection on 10 of 10 questions for both models. Claude Haiku 4.5 was selected for cleaner responses.</p>
+<p>The comparison also exposed why grounding mattered. One candidate transformed <strong>0.93 into 93%</strong>. The grounding layer caught the error. We then refined the checker to continue rejecting unsupported figures while accepting legitimate rounding and scale words.</p>
+<p>The Bedrock path was designed to fail safely. If the model is disabled, unavailable, throttled, over budget, blocked by guardrails, or insufficiently grounded, deterministic rules answer instead. The main automated test suite forces model calls off, avoiding cost and nondeterminism.</p>
+<h3>Phase 5 — Improve usability through evaluation</h3>
+<p>By <strong>1 December</strong>, the interface had been reorganised into <strong>Ask, Explore, Analyse, and Data</strong> sections. We added Start Here guidance, quick layers, a consolidated country evidence card, legends, reports, examples, and clearer navigation.</p>
+<p>The team repeatedly used release evidence and requirement-derived evaluation to find gaps. Recorded chat evaluation improved from <strong>23/31 criteria and 14/104 failed cases</strong> to <strong>31/31 and 104/104 cases</strong> on both chat endpoints. We treat that figure carefully because repeated tuning against known cases can overstate generalisation. The lesson was to combine fixed regression cases with new phrasing and live checks.</p>
+<h3>Phase 6 — Harden and extend</h3>
+<p>Later work added fishing pressure, “Where to act next”, release history, private uploads, protection-over-time views, country stories, guided tours, priority-country questions, custom regions, and local-only ISRA processing.</p>
+<p>Licensing shaped several of these choices. Restricted originals were kept outside shared storage or the repository where required. Reports focused on derived statistics. Citations and caveats became product features rather than documentation afterthoughts.</p>
+<h2>What we built</h2>
+<figure><img src="assets/architecture.svg" alt="Application architecture"></figure>
+<h3>Data and processing layer</h3>
+<p>A registry and common schema let each dataset retain its identity while participating in shared workflows. Offline builders create weekly snapshots, manifests, quality results, country statistics, gap products, map layers, and ground-truth artifacts.</p>
+<p>Methodology is configuration-driven. Definitions such as excluded WDPA statuses, highly protected MPAtlas levels, and the threshold used for “well protected” analysis live in configuration rather than being hidden inside route logic.</p>
+<p>Important methodological choices include:</p>
+<ul>
+<li>merging protected features before intersecting them with EEZ pieces to prevent overlapping polygons from being counted twice;</li>
+<li>calculating gaps as important-area geometry not covered by configured protection;</li>
+<li>keeping gap findings indicative because source gaps are not equivalent to conservation recommendations;</li>
+<li>using equal-area calculations for relevant area statistics;</li>
+<li>applying a documented marine-intersection rule for KBA analysis while preserving official source counts;</li>
+<li>retaining source, method, and licence information throughout the user experience.</li>
+</ul>
+<h3>API and analytical services</h3>
+<p>FastAPI serves the API and static frontend from the same container and origin. The route set covers health, countries, regions, summaries, quality, uploads, gaps, sources, reports, layers, glossary, overlap analysis, drawn areas, fishing, release history, priorities, and assistant workflows.</p>
+<p>The Query Engine provides deterministic access to figures and map actions. Optional background warming prepares agent data and spatial indexes, but is disabled by default because those caches compete with map requests in the constrained task.</p>
+<h3>User experience</h3>
+<p>The interface supports:</p>
+<ul>
+<li>country and EEZ search;</li>
+<li>protected-area, important-area, gap, fishing, and region layers;</li>
+<li>country evidence cards and downloadable derived reports;</li>
+<li>comparisons, overlaps, custom areas, and geographic regions;</li>
+<li>protection levels and timelines;</li>
+<li>source, quality, glossary, and methodology information;</li>
+<li>natural-language questions that can explain figures or update the map;</li>
+<li>themes, colour schemes, share links, and guided onboarding.</li>
+</ul>
+<p>Colour distinguishability was measured rather than judged by appearance alone. Repository records show the minimum CIEDE2000 separation among nine map colours improving from <strong>5.1 to 19.8</strong>, while retaining at least 3:1 contrast against the water background.</p>
+<h3>Ocean Intelligence</h3>
+<p>Ocean Intelligence is a hybrid analytical interface, not an unrestricted chatbot.</p>
+<ol>
+<li>Input guardrails check topic and instruction-override patterns before any model call.</li>
+<li>Deterministic tools retrieve country statistics, dataset counts, pressure, gaps, comparisons, or map commands.</li>
+<li>Bedrock can turn those tool results into a clearer answer.</li>
+<li>Grounding checks compare generated numbers with tool output.</li>
+<li>Output checks block unsupported links, excessive text, and unapproved map actions.</li>
+<li>Deterministic rules provide a fallback whenever the AI path cannot be trusted or reached.</li>
+</ol>
+<p>This design kept the application functional during the first AWS deployment where the ECS task lacked an application task role and Bedrock returned access denied. The user still received rule-based answers while the IAM distinction between the execution role and task role was corrected.</p>
+<h2>Data quality and evidence</h2>
+<p>Recorded quality evidence for the complete week-four build includes:</p>
+<table><thead><tr><th>Measure</th><th>Recorded result</th></tr></thead><tbody>
+<tr><td>Total rows</td><td>34,875</td></tr>
+<tr><td>WDPA records</td><td>17,994</td></tr>
+<tr><td>KBA records</td><td>16,222</td></tr>
+<tr><td>EBSA records</td><td>336</td></tr>
+<tr><td>IMMA records</td><td>323</td></tr>
+<tr><td>Duplicate records</td><td>0</td></tr>
+<tr><td>Missing required fields</td><td>0</td></tr>
+<tr><td>Geometries flagged invalid</td><td>93</td></tr>
+<tr><td>MPAtlas designated/implemented zones</td><td>1,567</td></tr>
+<tr><td>Important areas meeting the configured 50% full/high threshold</td><td>77</td></tr>
+</tbody></table>
+<p>The application exposes source and quality information because data quality is part of the answer. Simplified geometry, invalid source shapes, overlapping important areas, and release timing can all affect interpretation.</p>
+<h2>Quality engineering</h2>
+<p>Validation was layered deliberately:</p>
+<ul>
+<li>unit, integration, route, contract, property-based, and regression tests;</li>
+<li>API smoke tests against temporary and local servers;</li>
+<li>ontology consistency checks;</li>
+<li>guardrail checks that do not contact Bedrock;</li>
+<li>requirement-derived evaluation across both assistant endpoints;</li>
+<li>headless Edge interaction and computed-style checks;</li>
+<li>live post-deployment health, page, API, and representative chat checks.</li>
+</ul>
+<p>Recorded milestones include <strong>868 passing tests</strong> before the 1 December interface release, <strong>1,008 passing tests</strong> before a 3 December chat release, and later milestones above <strong>1,050 passing tests</strong>. These counts are taken from repository release records; this showcase generation did not rerun the historical releases.</p>
+<p>Testing found issues that code-level checks alone missed. A CSS conflict left a missing brace and conflict markers even though tests passed. A computed-style browser check was added before the corrected release. This reinforced the value of testing the rendered product, not only its Python and JavaScript units.</p>
+<h2>AWS delivery</h2>
+<p>The delivery path is repeatable:</p>
+<ol>
+<li>CodeBuild runs the build script.</li>
+<li>Processed artifacts omitted from Git are synchronised from S3.</li>
+<li>Docker builds the application image and tags it with the commit ID.</li>
+<li>The image is pushed to ECR.</li>
+<li>ECS is instructed to roll out the new task.</li>
+<li>FastAPI serves both the API and frontend behind the load balancer.</li>
+<li>Health and representative pages are checked after deployment.</li>
+</ol>
+<p>A recorded 1 December release completed its CodeBuild run in <strong>57 seconds</strong>, reached a one-of-one ECS steady state, and returned HTTP 200 for health, the home page, a JavaScript module, and a Fiji CSV report.</p>
+<h2>What we achieved</h2>
+<h3>A unified analytical experience</h3>
+<p>We transformed separate marine datasets into one coherent workflow. Users can move from a national overview to source layers, gap geometry, pressure, comparisons, reports, and grounded questions without leaving the map.</p>
+<h3>Explainable AI behaviour</h3>
+<p>The assistant does not own the facts. Deterministic tools do. The model helps explain, while grounding, output validation, allow-listed actions, and rules fallback reduce hallucination and operational risk.</p>
+<h3>Performance within a strict memory budget</h3>
+<p>The project survived a real production-style failure and emerged with a better design. Instead of hiding the exit-137 incident, we measured it, changed the data-access pattern, and documented the resulting memory profile.</p>
+<h3>Responsible treatment of uncertainty</h3>
+<p>The application repeatedly states that a lack of recorded protection is not itself a recommendation. It exposes method, source, quality, and licensing context so users can distinguish an analytical signal from a policy conclusion.</p>
+<h3>A demonstrable, live product</h3>
+<p>The application is live and has been exercised through health checks, real pages, API checks, browser interactions, and narrated Full HD demonstrations. The project is not only a design proposal; it is a working end-to-end system.</p>
+<h2>Challenges and how we addressed them</h2>
+<table><thead><tr><th>Challenge</th><th>Impact</th><th>Response</th></tr></thead><tbody>
+<tr><td>512 MB ECS memory ceiling</td><td>Full geometry loads killed tasks with exit 137</td><td>Split attributes and geometry, sample earlier, simplify by zoom, add bounding boxes and concurrency control, then measure peaks</td></tr>
+<tr><td>Heterogeneous geospatial data</td><td>Different schemas, releases, geometry quality, and meanings</td><td>Dataset registry, loaders, common schema, manifests, configuration-driven methodology, and quality reports</td></tr>
+<tr><td>Overlapping polygons</td><td>Risk of double-counting protected area</td><td>Merge protected geometry before EEZ intersection and document where overlap totals remain approximate</td></tr>
+<tr><td>Model hallucination and false grounding failures</td><td>A model changed 0.93 to 93%; valid rounded responses were also rejected</td><td>Tool-grounded facts, numerical comparison, rounding/scale handling, output checks, and deterministic fallback</td></tr>
+<tr><td>Missing ECS task role</td><td>Bedrock could not authenticate in the first deployment</td><td>Diagnose execution-role versus task-role responsibilities, add required permissions, retain rule-based service continuity</td></tr>
+<tr><td>Opaque external evaluation</td><td>Detailed grader logs were unavailable</td><td>Correlate builds and logs, reproduce requirement families, create an internal evaluator, and add regression cases</td></tr>
+<tr><td>Restricted dataset licences</td><td>Redistribution could violate source terms</td><td>Keep restricted originals out of Git/shared storage, provide citations, export derived statistics, and document accepted risks</td></tr>
+<tr><td>Browser-only defects</td><td>Tests passed despite a broken CSS merge</td><td>Add headless browser interaction and computed-style checks</td></tr>
+<tr><td>Windows SSO credential limits</td><td>Long credentials could not be stored by Credential Manager</td><td>Use command-local credential handling without weakening global Git configuration</td></tr>
+</tbody></table>
+<h2>What we learned</h2>
+<ul>
+<li><strong>Contracts enable speed.</strong> Stable APIs, ontology terms, and data definitions made weekly expansion safer.</li>
+<li><strong>Measure before scaling infrastructure.</strong> Memory profiling produced a better architecture than simply requesting a larger task.</li>
+<li><strong>AI should explain trusted computation.</strong> Keeping facts in deterministic tools made model fallback and evaluation practical.</li>
+<li><strong>Caveats belong in the interface.</strong> Method and licensing context must travel with the result.</li>
+<li><strong>Evaluation should include unfamiliar phrasing.</strong> Perfect scores on known cases are useful regression evidence, not proof of general reasoning.</li>
+<li><strong>A live browser is part of the test suite.</strong> Layout, colour, CSS, and interaction defects require rendered-product checks.</li>
+</ul>
+<h2>Known limitations and next steps</h2>
+<p>The current system is a strong demonstration, not a finished production platform. Priority next steps are:</p>
+<ol>
+<li>add authentication, origin restrictions, abuse controls, and durable per-user storage;</li>
+<li>increase task memory or move heavy analytical workloads to separately scaled services;</li>
+<li>strengthen screen-reader, mobile, multi-browser, and concurrency testing;</li>
+<li>validate or repair the 93 flagged geometries and publish quality impact assessments;</li>
+<li>add novel, blinded assistant evaluations rather than tuning only against known cases;</li>
+<li>complete a citation-rich knowledge path while preserving deterministic numerical grounding;</li>
+<li>make mandatory processed-artifact validation fail the deployment when required S3 data is missing;</li>
+<li>complete legal review for every restricted or non-commercial dataset used in public demonstrations.</li>
+</ol>
+<h2>Demo and deliverables</h2>
+<ul>
+<li><strong>Live application:</strong> <a href="http://hk-core-participant-228395384.eu-west-3.elb.amazonaws.com/">Ocean Protection Gap Intelligence Tool</a></li>
+<li><strong>Reference-style narrated demo:</strong> <a href="../demo_video/ocean_protection_gap_reference_style_demo.mp4"><code>demo_video/ocean_protection_gap_reference_style_demo.mp4</code></a></li>
+<li><strong>One-minute narrated demo:</strong> <a href="../demo_video/ocean_protection_gap_demo_with_audio.mp4"><code>demo_video/ocean_protection_gap_demo_with_audio.mp4</code></a></li>
+<li><strong>Storyboard and narration sources:</strong> <a href="../demo_video/reference_style/"><code>demo_video/reference_style/</code></a></li>
+</ul>
+<h2>Closing perspective</h2>
+<p>The project began with a map and a growing set of weekly requirements. It became a working decision-support system because the team treated data engineering, geospatial methodology, user experience, AI grounding, cloud delivery, testing, privacy, and licensing as one connected problem.</p>
+<p>The result is a credible starting point for marine-conservation investigation: <strong>evidence brought together, insights kept grounded, and action supported without overstating what the data can decide.</strong></p>
+<hr>
+<h3>Evidence note</h3>
+<p>This report is based on repository source, documentation, release records, Git history, and the verified live demonstration. Historical test counts, evaluation scores, deployment durations, and memory measurements are reported as recorded by the project. They were not independently reproduced while generating this document.</p></body></html>
